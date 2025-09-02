@@ -1,0 +1,109 @@
+src folder:
+1)app.module.ts----> root module(register component,services, import, export etc)
+2)app.component.*(.ts,html,.css,.spec.ts)---root component
+3) app.routing----> routing purpose(navigation in the app)
+----------------------------
+assets folder:
+logo images, etc
+-------------------------
+index.html---parent html page, all component(html pages/views) will be 
+children of index.html
+-------------------------
+main.ts
+starting point of app
+It will call app.module.ts
+-----------------------
+styles.css
+All generic css will be in this file.
+Specific css will be under [componentname].component.css
+-----------------------------
+package.json:project metadata
+whatever packages are required to run the app are registered in 
+package.json
+Packags.json gets data from app.module.ts
+Maintained by developers, human readable.
+npm install which will generate package.json
+
+
+
+package-lock.json---Is a automatically generated file using package.json, is used when installing project on the 
+production server, machine readable.
+
+
+
+
+
+
+
+Every class/component in angular 3 parts:
+
+1)app.component.ts------> typescript code
+2)app.component.html-----> html page layout
+3)app.component.css-----> styles for the html page
+------------------
+login page=component(login)
+Separation/has its own space
+1)login.component.ts
+2)login.component.html
+3)login.component.css
+
+model--> loginModel.ts----properties and methods
+-------------------
+product
+1)product.component.ts
+2)product.component.html
+3)product.component.css
+
+model--> productModel.ts----properties and methods
+----------------------------------------------------------
+
+	* index.html is called/loaded which calls main.ts----> calls  AppModule----> calls AppComponent
+--------------------------------------------------------------
+If I want to use a component elsewhere in the project, we need to mark it "export" so that it could be "import"ed
+whenever a component is created/generated we have a "Component" decorator applied automatically to it.
+ComponentDecorator is written as following:
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+
+** to use this component decorator we need  the following:
+import { Component } from '@angular/core';
+
+Each element in the decorator is called as "property"
+So the properties of "Component" Decorator are:
+ComponentDecorator has following:
+1) selector: the shortcut/nick name for the component.
+2)templateUrl/template:if the html is long enough then a separate componentname.component.html file is created,
+otherwise if html is a smaller  code then it can written directly in front of the property.
+3)styleUrls: is an array, it means you may have multiple .css files for a single page.
+
+------------------------------------------------------------
+
+The AppModule class has @NgModule decorator, which comes from (import { NgModule } from '@angular/core';)
+It has :
+1) declarations: It will have all list of components created in the project
+2) imports: imports[] array has the list of all imported node/angular modules(libraries/namespaces)
+3)providers: providers[] array has the list of all the dependencies created and used in the project, the sequence is important
+for the dependencies
+4)bootstrap: startup component name, which is by default the "AppComponent".
+------------------------------------------------------
+1) create application: ng new appname
+example: ng new firstapp
+2) build application: ng build 
+3) Run Application: ng serve
+
+1) generate component: ng g c Customer
+2) create property: custname:string="John"
+3) customer.component.html--- {{custname}}
+4) goto appmodule.ts--> change bootstrap component to CustomerComponent
+5) Go to index.html---> put the selector of customer component
+
+
+
+
+
+
+
